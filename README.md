@@ -19,15 +19,18 @@ sudo xattr -dr com.apple.quarantine /Applications/TransInput.app
 
 ## 项目目录
 
-这是一个独立的 macOS 语音输入助手项目：
+按平台分目录，双端共享交互设计与参数、不共享代码（见路线图）：
 
-- `TransInput.app`：可直接双击运行的 App
-- `Sources/main.swift`：完整源码
-- `Config/Info.plist`：App 配置
-- `Scripts/Build.command`：修改源码后一键重新打包
-- `Scripts/Diagnose.command`：查看版本、架构、签名和日志
-- `docs/`：使用、开发、排障文档
-- `CHANGELOG.md`：版本记录
+- `macos/`：macOS 版（当前版本）
+  - `macos/TransInput.app`：可直接双击运行的 App
+  - `macos/Sources/main.swift`：完整源码
+  - `macos/Config/Info.plist`：App 配置
+  - `macos/Scripts/Build.command`：修改源码后一键重新打包
+  - `macos/Scripts/Diagnose.command`：查看版本、架构、签名和日志
+  - `macos/docs/`：使用、开发、排障文档
+- `windows/`：Windows 版工程目录（v2.0 计划，尚未启动）
+- `docs/Roadmap.md`：双端共享的路线图
+- `CHANGELOG.md` / `VERSION`：项目级版本记录
 
 ## 稳定性
 
@@ -47,25 +50,25 @@ sudo xattr -dr com.apple.quarantine /Applications/TransInput.app
 
 ## 常用入口
 
-日常启动：直接双击 `TransInput.app`。
+日常启动：直接双击 `macos/TransInput.app`。
 
 重新打包：
 
 ```bash
-./Scripts/Build.command
+./macos/Scripts/Build.command
 ```
 
 诊断：
 
 ```bash
-./Scripts/Diagnose.command
+./macos/Scripts/Diagnose.command
 ```
 
 详细说明见：
 
-- `docs/Usage.md`
-- `docs/Development.md`
-- `docs/Troubleshooting.md`
+- `macos/docs/Usage.md`
+- `macos/docs/Development.md`
+- `macos/docs/Troubleshooting.md`
 - `docs/Roadmap.md`（路线图）
 
 ## 这是什么
@@ -82,7 +85,7 @@ sudo xattr -dr com.apple.quarantine /Applications/TransInput.app
 
 ## 首次启动
 
-双击 `TransInput.app` 启动。
+双击 `macos/TransInput.app` 启动。
 
 首次运行需要授权三个权限，按提示开启：
 
@@ -96,7 +99,7 @@ sudo xattr -dr com.apple.quarantine /Applications/TransInput.app
 
 ## 怎么用
 
-如果已经打开过旧版本，请先在菜单栏麦克风图标里点「退出」，再重新双击 `TransInput.app`，才能使用最新修改。
+如果已经打开过旧版本，请先在菜单栏麦克风图标里点「退出」，再重新双击 `macos/TransInput.app`，才能使用最新修改。
 
 1. 打开你要输入的应用（比如聊天窗口），让输入框获得焦点
 2. 直接对麦克风说消息内容

@@ -21,7 +21,7 @@ file "$EXECUTABLE"
 if codesign --verify --deep --strict "$APP" 2>/dev/null; then
     echo "签名：有效"
 else
-    echo "签名：异常，请重新运行 Scripts/Build.command"
+    echo "签名：异常，请重新运行 macos/Scripts/Build.command"
 fi
 
 echo ""

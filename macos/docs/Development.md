@@ -9,12 +9,12 @@
 - CoreAudio
 - Accessibility API
 
-源码集中在 `Sources/main.swift`。项目保持单文件结构，方便维护和直接编译。
+源码集中在 `macos/Sources/main.swift`。项目保持单文件结构，方便维护和直接编译。
 
 ## 构建
 
 ```bash
-./Scripts/Build.command
+./macos/Scripts/Build.command
 ```
 
 构建脚本会：
@@ -58,7 +58,7 @@ security import /tmp/vw.p12 -k ~/Library/Keychains/login.keychain-db \
 rm -f /tmp/vw.key /tmp/vw.p12 /tmp/vw.crt /tmp/vw-cert.cnf
 ```
 
-之后重新执行 `./Scripts/Build.command`，并**最后一次**到系统设置里授权
+之后重新执行 `./macos/Scripts/Build.command`，并**最后一次**到系统设置里授权
 （辅助功能、麦克风、语音识别）。此后无论重编译多少次，授权都保留。
 
 ## 核心流程
@@ -92,12 +92,12 @@ Accessibility 写入当前焦点输入框
 查看诊断：
 
 ```bash
-./Scripts/Diagnose.command
+./macos/Scripts/Diagnose.command
 ```
 
 ## 改版本时同步四处
 
-- `VERSION`
-- `Config/Info.plist` 的 `CFBundleVersion`
+- 仓库根目录 `VERSION`
+- `macos/Config/Info.plist` 的 `CFBundleVersion`
 - 源码菜单里的版本号
 - `CHANGELOG.md`

@@ -9,7 +9,7 @@
 1. 单击悬浮球暂停
 2. 再单击继续
 3. 右键确认菜单显示 `v1.0.0`
-4. 运行 `Scripts/Diagnose.command` 查看日志
+4. 运行 `macos/Scripts/Diagnose.command` 查看日志
 
 日志长时间显示 `音量: 0.0000` 时，通常是麦克风输入流静音或系统输入设备选择异常。
 
@@ -57,11 +57,11 @@ sudo xattr -dr com.apple.quarantine /Applications/TransInput.app
 运行：
 
 ```bash
-./Scripts/Diagnose.command
+./macos/Scripts/Diagnose.command
 ```
 
 如果签名异常，运行：
 
 ```bash
-./Scripts/Build.command
+./macos/Scripts/Build.command
 ```

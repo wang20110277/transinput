@@ -10,7 +10,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 APP="$ROOT/TransInput.app"
-VERSION="$(cat "$ROOT/VERSION" | tr -d '[:space:]')"
+VERSION="$(cat "$ROOT/../VERSION" | tr -d '[:space:]')"
 DMG="$ROOT/TransInput-v${VERSION}.dmg"
 
 if [ ! -d "$APP" ]; then

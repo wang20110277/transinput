@@ -53,5 +53,5 @@ echo ""
 echo "完成。当前签名身份(未加入信任库也能用于 codesign,无需再改信任设置):"
 security find-identity | grep "$IDENTITY" || true
 echo ""
-echo "下一步:重新运行 ./Scripts/Build.command,然后到系统设置最后一次授权"
+echo "下一步:重新运行 ./macos/Scripts/Build.command,然后到系统设置最后一次授权"
 echo "(辅助功能 / 麦克风 / 语音识别),以后重编译不再需要。"
