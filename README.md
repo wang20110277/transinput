@@ -66,6 +66,7 @@ sudo xattr -dr com.apple.quarantine /Applications/TransInput.app
 - `docs/Usage.md`
 - `docs/Development.md`
 - `docs/Troubleshooting.md`
+- `docs/Roadmap.md`（路线图）
 
 ## 这是什么
 
