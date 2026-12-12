@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+build/
+DerivedData/
+VoiceInput.app/
+TransInput.app/
+*.dmg
+.superpowers/
