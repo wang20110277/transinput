@@ -919,6 +919,56 @@ final class FloatingBall: NSPanel {
         showCaption(message)
     }
 
+    // MARK: 屏幕代理状态(v2.0)
+
+    func showAgentThinking() {
+        resetTimer?.invalidate()
+        resetTimer = nil
+        ballView.setState(symbol: "brain", color: .systemPurple, pulsing: true)
+        ballView.statusText = "思考中: 正在规划命令…"
+        showCaption("思考中…")
+    }
+
+    func showAgentExecuting(command: String) {
+        resetTimer?.invalidate()
+        resetTimer = nil
+        ballView.setState(symbol: "hand.tap", color: .systemBlue, pulsing: true)
+        ballView.statusText = "执行: \(command)"
+        showCaption("执行: \(command)")
+    }
+
+    func showAgentConfirming(action: String) {
+        resetTimer?.invalidate()
+        resetTimer = nil
+        ballView.setState(symbol: "questionmark.circle.fill", color: .systemOrange, pulsing: true)
+        ballView.statusText = "等待确认: \(action)"
+        showCaption("请确认: \(action)")
+    }
+
+    func showAgentDone(summary: String) {
+        resetTimer?.invalidate()
+        resetTimer = nil
+        ballView.setState(symbol: "checkmark.circle.fill", color: .systemGreen, pulsing: false)
+        ballView.statusText = summary
+        showCaption(summary)
+
+        resetTimer = Timer.scheduledTimer(withTimeInterval: 2.5, repeats: false) { [weak self] _ in
+            self?.showWake()
+        }
+    }
+
+    func showAgentError(reason: String) {
+        resetTimer?.invalidate()
+        resetTimer = nil
+        ballView.setState(symbol: "exclamationmark.triangle.fill", color: .systemRed, pulsing: false)
+        ballView.statusText = "代理失败: \(reason)"
+        showCaption("失败: \(reason)")
+
+        resetTimer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false) { [weak self] _ in
+            self?.showWake()
+        }
+    }
+
     func showTimeout() {
         showWake()
     }
@@ -1801,6 +1851,11 @@ final class VoiceController: NSObject, NSMenuDelegate {
     // MARK: 消息处理
 
     private func handleFinal(_ message: String) {
+        // 意图分路:做事 → 屏幕代理;打字 → 听写(规则版兜底,v2.1 换决策小模型)
+        if IntentRouterFactory.make().route(message) == .agent {
+            runAgent(task: message)
+            return
+        }
         let target = TextSender.currentTarget()
         DebugLog.log("准备发送: \"\(message)\"，目标=\(target.display)，bundleId=\(target.bundleIdentifier ?? "未知")")
 
@@ -1820,6 +1875,16 @@ final class VoiceController: NSObject, NSMenuDelegate {
             bar.showError("写入失败：\(target.display) 未接收文字")
             DebugLog.log("发送失败: \"\(message)\"，目标=\(target.display)，PID=\(target.pid)")
         }
+    }
+
+    // MARK: 屏幕代理(v2.0)
+
+    private var agentSession: AgentSession?
+
+    private func runAgent(task: String) {
+        DebugLog.log("[Agent] 语音任务: \"\(task)\"")
+        agentSession = AgentSession(bar: bar)
+        agentSession?.run(task: task)
     }
 
     // MARK: 交互
@@ -2071,7 +2136,44 @@ enum WaveSelfTest {
 
 // MARK: - 入口
 
-// 屏幕代理验收测试:微信发消息(v2.0 垂直切片)
+// 屏幕代理通用任务入口(v2.0)
+// 用法: TransInput --agent "打开微信给家人-媳妇发送helloworld" [--yes]
+if let idx = CommandLine.arguments.firstIndex(of: "--agent"), idx + 1 < CommandLine.arguments.count {
+    let task = CommandLine.arguments[idx + 1]
+    let autoApprove = CommandLine.arguments.contains("--yes")
+    print("=== TransInput 屏幕代理 ===")
+    print("任务: \(task)")
+    print("planner: \(autoApprove ? "自动确认(--yes)" : "无确认 UI 时 fail-closed")")
+    print("")
+
+    let loop = AgentLoop(planner: PlannerFactory.make())
+    if autoApprove {
+        loop.confirmHandler = { _, _ in true }
+    }
+    loop.onLog = { print("[log] \($0)") }
+    loop.onStateChange = { state in
+        if case .executing(let c) = state { print("→ \(c)") }
+    }
+    let result = loop.run(task: task)
+    let exitCode: Int32
+    switch result {
+    case .finished(let summary):
+        print("✅ \(summary)")
+        exitCode = 0
+    case .failed(let reason):
+        print("❌ \(reason)")
+        exitCode = 1
+    case .aborted(let reason):
+        print("⏹️ \(reason)")
+        exitCode = 130
+    default:
+        print("? \(result)")
+        exitCode = 1
+    }
+    exit(exitCode)
+}
+
+// 屏幕代理验收测试:微信发消息(v2.0 垂直切片,保留)
 // 用法: TransInput --wechat-test --contact 媳妇 --message helloworld --yes
 if CommandLine.arguments.contains("--wechat-test") {
     let args = CommandLine.arguments
