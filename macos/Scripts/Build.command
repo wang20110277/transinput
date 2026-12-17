@@ -29,12 +29,14 @@ swiftc -swift-version 5 -O \
   -target arm64-apple-macos13.0 \
   -module-cache-path /tmp/swift-cache-voicewake-arm64 \
   Sources/main.swift \
+  Sources/Agent/ScreenAgent.swift \
   -o "$ARM_BINARY"
 
 swiftc -swift-version 5 -O \
   -target x86_64-apple-macos13.0 \
   -module-cache-path /tmp/swift-cache-voicewake-x86_64 \
   Sources/main.swift \
+  Sources/Agent/ScreenAgent.swift \
   -o "$X86_BINARY"
 
 lipo -create -output "$APP/Contents/MacOS/TransInput" "$ARM_BINARY" "$X86_BINARY"

@@ -2071,6 +2071,34 @@ enum WaveSelfTest {
 
 // MARK: - 入口
 
+// 屏幕代理验收测试:微信发消息(v2.0 垂直切片)
+// 用法: TransInput --wechat-test --contact 媳妇 --message helloworld --yes
+if CommandLine.arguments.contains("--wechat-test") {
+    let args = CommandLine.arguments
+    func flagValue(_ name: String) -> String? {
+        guard let i = args.firstIndex(of: name), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
+    let contact = flagValue("--contact") ?? "媳妇"
+    let message = flagValue("--message") ?? "helloworld"
+    let authorized = args.contains("--yes")
+
+    print("=== TransInput 屏幕代理验收测试 ===")
+    print("目标: 微信 → 搜索「\(contact)」→ 发送「\(message)」")
+    print(authorized ? "授权: --yes 已给出" : "授权: 未给出(发送前会停在回车门)")
+    print("")
+
+    let agent = WeChatMessageAgent(contactKeyword: contact, message: message, authorized: authorized)
+    do {
+        try agent.run()
+        print("✅ 测试通过: 消息已发送并通过 OCR 验证")
+        exit(0)
+    } catch {
+        print("❌ 测试失败: \(error)")
+        exit(1)
+    }
+}
+
 if CommandLine.arguments.contains("--wave-selftest") {
     WaveSelfTest.runAll()
     exit(0)
