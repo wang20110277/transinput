@@ -155,3 +155,7 @@ sudo xattr -dr com.apple.quarantine /Applications/TransInput.app
 - 密码框等安全输入区域无法自动粘贴（系统安全限制）
 - 如果发送目标是微信/Slack/Codex 等聊天应用，回车即发送
 - 停顿超过 1.5 秒会判定说完；想调整就在设置里改「静音判定」
+
+## 许可证
+
+本项目采用 [Apache License 2.0](LICENSE) 开源。

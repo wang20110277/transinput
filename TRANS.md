@@ -58,3 +58,5 @@ No SwiftPM/XCTest/lint tooling exists — build is a plain shell script.
   `feat(screen-agent): v2.0 通用任务循环 + 意图分路层`); plain English
   for chores. Roadmap direction: macOS monolithic Swift, no Python
   brain; v1.0 dictation stays model-free.
+- License: Apache-2.0 (root `LICENSE`); keep the LICENSE file intact
+  when forking or redistributing.
